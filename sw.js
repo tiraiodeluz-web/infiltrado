@@ -1,4 +1,4 @@
-const C='jogos-v3';
+const C='jogos-v4';
 const SC=['festa','praia','quarto','banco','cozinha'];
 const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'].concat(SC.map(s=>'./scenes/'+s+'.jpg'),SC.map(s=>'./scenes/'+s+'_mini.jpg'));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
