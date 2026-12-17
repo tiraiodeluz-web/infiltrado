@@ -337,6 +337,31 @@ textarea{width:100%;min-height:280px;border-radius:20px;border:2px solid var(--l
 .rec-row.me{color:var(--sun)}
 .rec-empty{color:var(--muted);font-size:14px;padding:4px 0}
 .recs{display:flex;flex-direction:column;gap:10px}
+
+/* ---------- BANCO IMOBILIÁRIO ---------- */
+.game-card.bank{background:#C8352A}
+.game-card.bank b{font-size:clamp(20px,6vw,26px)}
+.game-card.sr{background:#3A2B70}
+.srstage{flex:1;display:grid;place-items:center;perspective:1200px;min-height:0}
+.srcard{width:min(82vw,340px);aspect-ratio:3/4.3;max-height:100%;display:block}
+.srinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.srcard.flipped .srinner{transform:rotateY(180deg)}
+.srface{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 8px 0 rgba(0,0,0,.35)}
+.srback{background:repeating-linear-gradient(45deg,#6B36E6 0 14px,#5A2BC8 14px 28px);border:6px solid var(--sun)}
+.srlogo{width:110px;height:110px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-family:var(--display);font-size:68px;font-weight:800}
+.srback span{font-weight:900;font-size:16px}
+.srfront{transform:rotateY(180deg);color:#fff}
+.srfront.sorte{background:#12A66F}
+.srfront.reves{background:#E23A57}
+.srkind{font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.srval{white-space:nowrap;font-family:var(--display);font-size:38px;font-weight:800;line-height:1;background:rgba(0,0,0,.2);border-radius:18px;padding:8px 16px}
+.srtitle{font-family:var(--display);font-size:22px;font-weight:800;line-height:1.1}
+.srtext{font-size:17px;line-height:1.35;font-weight:800}
+.srtag{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900}
+.srcard:active .srinner{transition-duration:.2s}
+@media (prefers-reduced-motion:reduce){.srinner{transition:none}}
 </style>
 </head>
 <body>
@@ -356,7 +381,49 @@ textarea{width:100%;min-height:280px;border-radius:20px;border:2px solid var(--l
       <div class="art"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="40" cy="40" r="25" fill="#E9FFF7"/><path d="M33 31l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#FF7A3D"/><circle cx="40" cy="40" r="25" fill="none" stroke="#FFC73A" stroke-width="8"/><path d="M59 59l20 20" stroke="#FFC73A" stroke-width="13" stroke-linecap="round"/></svg></div>
       <div class="txt"><b>Caça-Objetos</b><small>Ache os objetos escondidos em cenas ilustradas. 5 cenas, 3 níveis, com ou sem tempo.</small><span class="best" id="huntBest" hidden></span></div>
     </button>
+    <button class="game-card bank" id="goBank">
+      <div class="art"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 14L12 44h10v32h52V44h10z" fill="#FFF8EA"/><rect x="40" y="54" width="16" height="22" rx="3" fill="#C8352A"/><rect x="26" y="50" width="10" height="10" rx="2" fill="#7CC8FF"/><rect x="60" y="50" width="10" height="10" rx="2" fill="#7CC8FF"/><path d="M48 14L12 44h10L48 24l26 20h10z" fill="#FFC73A"/></svg></div>
+      <div class="txt"><b>Banco Imobiliário</b><small>Cartas de Sorte ou Revés para o seu tabuleiro. Toque na carta e descubra a sua sorte.</small></div>
+    </button>
     <p class="note">Tudo funciona sem internet. Nada pago, nada bloqueado.</p>
+  </section>
+
+  <!-- BANCO IMOBILIÁRIO -->
+  <section id="s-bank" class="screen" hidden>
+    <div class="topbar">
+      <button class="icon-btn" data-launch aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ttl">Banco Imobiliário</div><div class="spacer"></div>
+    </div>
+    <button class="game-card sr" id="goSR">
+      <div class="art"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="22" width="44" height="60" rx="8" fill="#2EDC9B" transform="rotate(-10 36 52)"/><rect x="38" y="14" width="44" height="60" rx="8" fill="#FF4766" transform="rotate(10 60 44)"/><text x="60" y="52" font-size="28" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="900" transform="rotate(10 60 44)">?</text></svg></div>
+      <div class="txt"><b>Sorte ou Revés</b><small>40 cartas sorteadas na hora. Dinheiro, trocas de propriedade e pagamentos entre jogadores.</small></div>
+    </button>
+  </section>
+
+  <!-- SORTE OU REVÉS -->
+  <section id="s-sr" class="screen full" hidden>
+    <div class="topbar">
+      <button class="icon-btn" id="srBack" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ttl">Sorte ou Revés</div><div class="spacer"></div>
+    </div>
+    <div class="srstage">
+      <button class="srcard" id="srCard" aria-label="Virar a carta">
+        <div class="srinner">
+          <div class="srface srback"><div class="srlogo">?</div><span>Toque para virar</span></div>
+          <div class="srface srfront" id="srFront">
+            <small class="srkind" id="srKind"></small>
+            <div class="srval" id="srVal"></div>
+            <div class="srtitle" id="srTitle"></div>
+            <p class="srtext" id="srText"></p>
+            <span class="srtag" id="srTag"></span>
+          </div>
+        </div>
+      </button>
+    </div>
+    <div class="bottom">
+      <button class="btn" id="srNext" hidden>Próxima carta</button>
+      <p class="note" id="srNote">Quem for a vez de jogar toca na carta.</p>
+    </div>
   </section>
 
   <!-- HOME -->
@@ -1433,6 +1500,85 @@ function openLaunch(){if(HG)hStop();renderLaunch();show("launch");}
 $("#goInf").onclick=()=>{renderHome();show("home");};
 $("#goHunt").onclick=openHunt;
 $$("[data-launch]").forEach(b=>b.onclick=openLaunch);
+
+
+/* ---------- BANCO IMOBILIÁRIO: SORTE OU REVÉS ---------- */
+const SR_CARDS=[
+ /* SORTE: o jogador ganha */
+ {k:"s",v:500,t:"Herança",x:"Um tio distante deixou herança. Receba R$ 500 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:400,t:"Loteria",x:"Você acertou a quina. Receba R$ 400 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:200,t:"Imposto de renda",x:"A restituição caiu na conta. Receba R$ 200 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:300,t:"Aluguéis em dia",x:"Os inquilinos pagaram tudo em dia. Receba R$ 300 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:450,t:"Terreno vendido",x:"Você vendeu um terreno com lucro. Receba R$ 450 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:250,t:"Promoção",x:"Você foi promovido no trabalho. Receba R$ 250 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:100,t:"Achado",x:"Você achou dinheiro esquecido no casaco. Receba R$ 100 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:350,t:"Sorteio do condomínio",x:"Seu número foi sorteado. Receba R$ 350 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:100,t:"Aniversário",x:"É seu aniversário. Cada outro jogador entrega R$ 100 mil a você, direto na sua mão.",g:"De cada jogador"},
+ {k:"s",v:400,t:"Investimento",x:"Seu investimento deu lucro. Receba R$ 400 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:150,t:"Carro vendido",x:"Você vendeu o carro antigo. Receba R$ 150 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:300,t:"Dividendos",x:"Suas ações pagaram dividendos. Receba R$ 300 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:200,t:"Troca premiada",x:"Escolha uma propriedade sua e uma de outro jogador e troquem. Ele é obrigado a aceitar. Receba também R$ 200 mil do Banco.",g:"Troca de propriedade"},
+ {k:"s",v:300,t:"Rico paga",x:"O jogador com mais dinheiro entrega R$ 300 mil a você. Se houver empate, você escolhe quem paga.",g:"De outro jogador"},
+ {k:"s",v:250,t:"Amigo generoso",x:"Escolha um jogador. Ele entrega R$ 250 mil a você, direto na sua mão.",g:"De outro jogador"},
+ {k:"s",v:350,t:"Reforma valorizou",x:"Sua reforma valorizou o imóvel. Receba R$ 350 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:150,t:"Dívida antiga",x:"O jogador à sua direita entrega R$ 150 mil a você por uma dívida antiga.",g:"De outro jogador"},
+ {k:"s",v:300,t:"Troca sem custo",x:"Escolha um jogador e troque uma propriedade sua pela dele, sem pagar nada. Ele é obrigado a aceitar. Se você não tem propriedade, receba R$ 300 mil do Banco.",g:"Troca de propriedade"},
+ {k:"s",v:450,t:"Melhor investidor",x:"Você foi eleito o melhor investidor do ano. Receba R$ 450 mil do Banco.",g:"Do Banco"},
+ {k:"s",v:250,t:"Seguro",x:"O seguro reembolsou seu prejuízo. Receba R$ 250 mil do Banco.",g:"Do Banco"},
+ /* REVÉS: o jogador perde */
+ {k:"r",v:500,t:"Incêndio",x:"Um incêndio atingiu seu imóvel. Pague R$ 500 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:100,t:"Multa de trânsito",x:"Você passou no sinal vermelho. Pague R$ 100 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:300,t:"Imposto atrasado",x:"O imposto venceu. Pague R$ 300 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:400,t:"Reforma urgente",x:"O telhado caiu. Pague R$ 400 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:150,t:"Encanamento",x:"O cano estourou. Pague R$ 150 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:450,t:"Processo",x:"Você perdeu um processo na justiça. Pague R$ 450 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:200,t:"Festa",x:"Você deu uma festa e estourou o orçamento. Pague R$ 200 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:200,t:"Generosidade",x:"Entregue R$ 200 mil ao jogador à sua esquerda, direto na mão dele.",g:"A outro jogador"},
+ {k:"r",v:100,t:"Jantar de todos",x:"Você pagou o jantar. Entregue R$ 100 mil a cada outro jogador, direto na mão de cada um.",g:"A cada jogador"},
+ {k:"r",v:350,t:"Dívida",x:"Entregue R$ 350 mil ao jogador com menos dinheiro. Se houver empate, o outro jogador escolhe quem recebe.",g:"A outro jogador"},
+ {k:"r",v:100,t:"Troca forçada",x:"O jogador à sua direita escolhe uma propriedade sua e uma dele e troca. Você é obrigado a aceitar. Pague também R$ 100 mil ao Banco.",g:"Troca de propriedade"},
+ {k:"r",v:250,t:"Golpe digital",x:"Você caiu num golpe pela internet. Pague R$ 250 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:300,t:"Vazamento",x:"Um vazamento destruiu o piso. Pague R$ 300 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:250,t:"Carteira perdida",x:"Você perdeu a carteira. Pague R$ 250 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:300,t:"Doação",x:"Você prometeu uma doação. Entregue R$ 300 mil ao jogador de sua escolha, direto na mão dele.",g:"A outro jogador"},
+ {k:"r",v:450,t:"Multa ambiental",x:"Você desmatou sem licença. Pague R$ 450 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:100,t:"Venda forçada",x:"Entregue uma propriedade sua, à sua escolha, ao jogador à sua esquerda. Ele paga só R$ 100 mil a você. Se você não tem propriedade, pague R$ 100 mil ao Banco.",g:"Troca de propriedade"},
+ {k:"r",v:350,t:"Carro quebrou",x:"O motor fundiu. Pague R$ 350 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:200,t:"Condomínio",x:"A taxa extra do condomínio chegou. Pague R$ 200 mil ao Banco.",g:"Ao Banco"},
+ {k:"r",v:200,t:"Troca desfavorável",x:"Entregue sua propriedade mais cara ao jogador à sua esquerda e receba a mais barata dele. Pague R$ 200 mil ao Banco pela papelada.",g:"Troca de propriedade"}
+];
+const SR_NO_REPEAT=5;
+let srRecent=[],srBusy=false;
+function srDraw(){
+  const pool=[];SR_CARDS.forEach((c,i)=>{if(!srRecent.includes(i))pool.push(i);});
+  const i=pool[rnd(pool.length)];
+  srRecent.push(i);if(srRecent.length>SR_NO_REPEAT)srRecent.shift();
+  return SR_CARDS[i];
+}
+function srFill(c){
+  const f=$("#srFront");f.className="srface srfront "+(c.k==="s"?"sorte":"reves");
+  $("#srKind").textContent=c.k==="s"?"Sorte":"Revés";
+  $("#srVal").textContent=(c.k==="s"?"+ ":"− ")+"R$ "+c.v+" mil";
+  $("#srTitle").textContent=c.t;$("#srText").textContent=c.x;$("#srTag").textContent=c.g;
+}
+function srReset(){
+  srBusy=false;$("#srCard").classList.remove("flipped");$("#srNext").hidden=true;
+  $("#srNote").hidden=false;$("#srNote").textContent="Quem for a vez de jogar toca na carta.";
+}
+function openSR(){srReset();show("sr");}
+$("#srCard").onclick=()=>{
+  if(srBusy||$("#srCard").classList.contains("flipped"))return;
+  srBusy=true;const c=srDraw();srFill(c);
+  $("#srCard").classList.add("flipped");buzz(c.k==="s"?[30]:[60,40,60]);
+  setTimeout(()=>{srBusy=false;$("#srNext").hidden=false;$("#srNote").textContent="Siga a regra da carta e depois passe a vez.";},650);
+};
+$("#srNext").onclick=()=>{
+  if(srBusy)return;srBusy=true;$("#srCard").classList.remove("flipped");$("#srNext").hidden=true;
+  setTimeout(srReset,450);
+};
+$("#srBack").onclick=()=>show("bank");
+$("#goSR").onclick=openSR;
+$("#goBank").onclick=()=>show("bank");
 
 /* ---------- BOOT ---------- */
 openLaunch();
