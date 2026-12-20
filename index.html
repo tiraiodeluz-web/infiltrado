@@ -363,6 +363,32 @@ textarea{width:100%;min-height:280px;border-radius:20px;border:2px solid var(--l
 .srtag{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900}
 .srcard:active .srinner{transition-duration:.2s}
 @media (prefers-reduced-motion:reduce){.srinner{transition:none}}
+
+.srtable{position:relative;flex:1;min-height:340px}
+.felt{position:absolute;left:12%;right:12%;top:9%;bottom:9%;border-radius:50%;background:radial-gradient(#2E9C45,#1B6B31);border:8px solid #6B4A2E;box-shadow:inset 0 0 0 3px #A07A4B,0 6px 0 rgba(0,0,0,.3)}
+.srpile{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;aspect-ratio:3/4.3;border-radius:12px;border:3px solid var(--sun);
+  background:repeating-linear-gradient(45deg,#6B36E6 0 8px,#5A2BC8 8px 16px);display:grid;place-items:center;font-family:var(--display);font-size:34px;font-weight:800;color:var(--sun);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.srpile:active{transform:translate(-50%,-48%)}
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:70px;transition:transform .15s}
+.seat .av{width:52px;height:52px;font-size:30px;box-shadow:0 0 0 3px #1B1234}
+.seat.on{transform:translate(-50%,-50%) scale(1.12)}
+.seat.on .av{box-shadow:0 0 0 4px var(--sun)}
+.seat .nm{margin-top:3px;font-size:12px;font-weight:800;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(14,10,28,.7);border-radius:999px;padding:1px 8px}
+.seat .bd{position:absolute;top:-6px;right:2px;min-width:24px;height:24px;border-radius:999px;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-style:normal;font-family:var(--display);font-size:14px;font-weight:800;padding:0 5px;box-shadow:0 0 0 2px #1B1234}
+.seat .bd.z{background:var(--surface2);color:var(--muted)}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(14,10,28,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;overflow:auto}
+.ov .btn{width:100%;max-width:340px}
+.ov .srcard{width:min(78vw,340px,calc((100vh - 230px)/1.43))}
+.hand{width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
+.hcard{background:var(--surface);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.hcard b{font-family:var(--display);font-size:20px}
+.hcard small{color:var(--muted);font-size:14px;line-height:1.3}
+.hbtns{display:flex;gap:8px}
+.hbtns button{flex:1;min-height:44px;border-radius:999px;background:var(--surface2);font-weight:900}
+.hbtns button.go{background:var(--mint);color:#06281D}
+.xfer{display:flex;flex-wrap:wrap;gap:8px}
+.xfer button{display:flex;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:4px 12px 4px 4px;font-weight:800}
+.xfer .av{width:30px;height:30px;font-size:18px}
 </style>
 </head>
 <body>
@@ -399,6 +425,22 @@ textarea{width:100%;min-height:280px;border-radius:20px;border:2px solid var(--l
       <div class="art"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="22" width="44" height="60" rx="8" fill="#2EDC9B" transform="rotate(-10 36 52)"/><rect x="38" y="14" width="44" height="60" rx="8" fill="#FF4766" transform="rotate(10 60 44)"/><text x="60" y="52" font-size="28" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="900" transform="rotate(10 60 44)">?</text></svg></div>
       <div class="txt"><b>Sorte ou Revés</b><small>60 cartas sorteadas na hora. Dinheiro, propriedades, cadeia, aluguel e pagamentos entre jogadores.</small></div>
     </button>
+    <button class="btn ghost" id="btnBEdit">Jogadores da partida</button>
+  </section>
+
+  <!-- BANCO: JOGADORES -->
+  <section id="s-bplayers" class="screen" hidden>
+    <div class="topbar">
+      <button class="icon-btn" data-launch aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ttl">Quem vai jogar?</div><div class="spacer"></div>
+    </div>
+    <p class="note">Escreva o nome e toque no bichinho para trocar. De 2 a 8 jogadores.</p>
+    <div class="plist" id="bplist"></div>
+    <button class="addp" id="btnBAdd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar jogador</button>
+    <div class="bottom">
+      <button class="btn" id="btnBStart">Iniciar</button>
+      <p class="note" id="bpMsg"></p>
+    </div>
   </section>
 
   <!-- SORTE OU REVÉS -->
@@ -407,23 +449,37 @@ textarea{width:100%;min-height:280px;border-radius:20px;border:2px solid var(--l
       <button class="icon-btn" id="srBack" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="ttl">Sorte ou Revés</div><div class="spacer"></div>
     </div>
-    <div class="srstage">
-      <button class="srcard" id="srCard" aria-label="Virar a carta">
-        <div class="srinner">
-          <div class="srface srback"><div class="srlogo">?</div><span>Toque para virar</span></div>
-          <div class="srface srfront" id="srFront">
-            <small class="srkind" id="srKind"></small>
-            <div class="srval" id="srVal"></div>
-            <div class="srtitle" id="srTitle"></div>
-            <p class="srtext" id="srText"></p>
-            <span class="srtag" id="srTag"></span>
-          </div>
-        </div>
-      </button>
+    <div class="srtable">
+      <div class="felt"></div>
+      <button class="srpile" id="srPile" aria-label="Tirar uma carta"><span>?</span></button>
+      <div id="srSeats"></div>
     </div>
     <div class="bottom">
-      <button class="btn" id="srNext" hidden>Próxima carta</button>
-      <p class="note" id="srNote">Quem for a vez de jogar toca na carta.</p>
+      <button class="btn ghost" id="srHandBtn" hidden></button>
+      <p class="note" id="srNote"></p>
+    </div>
+    <div class="ov" id="srOverlay" hidden>
+      <div class="srstage">
+        <div class="srcard" id="srCard">
+          <div class="srinner">
+            <div class="srface srback"><div class="srlogo">?</div></div>
+            <div class="srface srfront" id="srFront">
+              <small class="srkind" id="srKind"></small>
+              <div class="srval" id="srVal"></div>
+              <div class="srtitle" id="srTitle"></div>
+              <p class="srtext" id="srText"></p>
+              <span class="srtag" id="srTag"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn" id="srKeep" hidden></button>
+      <button class="btn" id="srDone">Pronto</button>
+    </div>
+    <div class="ov" id="srHand" hidden>
+      <h2 id="handTitle" style="font-size:26px"></h2>
+      <div class="hand" id="handList"></div>
+      <button class="btn ghost" id="handClose">Fechar</button>
     </div>
   </section>
 
@@ -1530,8 +1586,8 @@ const SR_CARDS=[
  {k:"s",vl:"Compra livre",t:"Compra livre",x:"Compre uma propriedade sem dono, à sua escolha, pelo valor do tabuleiro, pagando ao Banco.",g:"Propriedade"},
  {k:"s",vl:"Compra forçada",t:"Compra forçada",x:"Escolha uma propriedade que já tem dono e compre pelo valor do tabuleiro, pagando ao dono. Ele é obrigado a vender.",g:"Propriedade"},
  {k:"s",v:200,vl:"Casa grátis",t:"Casa grátis",x:"Coloque uma casa grátis em qualquer propriedade de um grupo de cor que você tenha completo. Se você não tem nenhum grupo completo, receba R$ 200 mil do Banco.",g:"Propriedade"},
- {k:"s",vl:"Livre da cadeia",t:"Livre da cadeia",x:"Guarde esta carta. Use quando for preso para sair da cadeia sem pagar. Depois de usar, devolva a carta ao baralho.",g:"Cadeia"},
- {k:"s",vl:"Livre da cadeia",t:"Livre da cadeia",x:"Guarde esta carta. Use quando for preso para sair da cadeia sem pagar. Depois de usar, devolva a carta ao baralho.",g:"Cadeia"},
+ {k:"s",keep:1,vl:"Livre da cadeia",t:"Livre da cadeia",x:"Guarde esta carta. Use quando for preso para sair da cadeia sem pagar. Depois de usar, devolva a carta ao baralho.",g:"Cadeia"},
+ {k:"s",keep:1,vl:"Livre da cadeia",t:"Livre da cadeia",x:"Guarde esta carta. Use quando for preso para sair da cadeia sem pagar. Depois de usar, devolva a carta ao baralho.",g:"Cadeia"},
  {k:"s",vl:"Mande alguém preso",t:"Para a cadeia",x:"Escolha um jogador. Ele vai direto para a cadeia, sem passar pelo ponto de partida.",g:"Cadeia"},
  {k:"s",vl:"Roube o aluguel",t:"Roube o aluguel",x:"No próximo aluguel que você pagaria, não pague: o dono da propriedade paga o mesmo valor a você.",g:"Aluguel"},
  {k:"s",vl:"Aluguel grátis",t:"Aluguel grátis",x:"Na próxima vez que você cair numa propriedade com dono, não pague aluguel.",g:"Aluguel"},
@@ -1569,7 +1625,7 @@ const SR_CARDS=[
  {k:"r",vl:"Aluguel em dobro",t:"Aluguel em dobro",x:"O próximo aluguel que você pagar será em dobro.",g:"Aluguel"}
 ];
 const SR_NO_REPEAT=10;
-let srRecent=[],srBusy=false;
+let srRecent=[];
 function srDraw(){
   const pool=[];SR_CARDS.forEach((c,i)=>{if(!srRecent.includes(c.t))pool.push(i);});
   const i=pool[rnd(pool.length)];
@@ -1580,26 +1636,123 @@ function srFill(c){
   const f=$("#srFront");f.className="srface srfront "+(c.k==="s"?"sorte":"reves");
   $("#srKind").textContent=c.k==="s"?"Sorte":"Revés";
   const sv=$("#srVal");sv.textContent=c.vl||((c.k==="s"?"+ ":"− ")+"R$ "+c.v+" mil");sv.classList.toggle("lbl",!!c.vl);
-  $("#srTitle").textContent=c.t;$("#srText").textContent=c.x;$("#srTag").textContent=c.g;
+  const st=$("#srTitle");st.textContent=c.t;st.hidden=c.vl===c.t;$("#srText").textContent=c.x;$("#srTag").textContent=c.g;
 }
-function srReset(){
-  srBusy=false;$("#srCard").classList.remove("flipped");$("#srNext").hidden=true;
-  $("#srNote").hidden=false;$("#srNote").textContent="Quem for a vez de jogar toca na carta.";
+
+/* jogadores do Banco Imobiliário (lista separada, guardada no celular) */
+const BKEY="infiltrado.banco.v1";
+let BP=(()=>{try{const r=JSON.parse(localStorage.getItem(BKEY)||"null");if(r&&Array.isArray(r.players))return r;}catch(e){}return{players:[]};})();
+const bsave=()=>{try{localStorage.setItem(BKEY,JSON.stringify(BP))}catch(e){}};
+let BH=[],bSel=-1,bSig="",curCard=null,handOf=-1,xferOpen=-1;
+const bSigOf=()=>BP.players.map(p=>p.n+"|"+p.a).join(";");
+function bNextAv(){const used=BP.players.map(p=>p.a);for(let i=0;i<AVATARS.length;i++)if(!used.includes(i))return i;return rnd(AVATARS.length);}
+function renderBP(focusLast){
+  const l=$("#bplist");l.innerHTML="";
+  BP.players.forEach((p,i)=>{
+    const row=document.createElement("div");row.className="prow";
+    const av=avEl(p,i);av.setAttribute("role","button");av.setAttribute("aria-label","Trocar bichinho");av.tabIndex=0;
+    av.onclick=()=>{const used=BP.players.map(x=>x.a);let a=p.a;for(let k=0;k<AVATARS.length;k++){a=(a+1)%AVATARS.length;if(!used.includes(a))break;}p.a=a;bsave();av.textContent=AVATARS[a];};
+    const inp=document.createElement("input");inp.type="text";inp.id="bplayer-"+i;inp.maxLength=12;inp.placeholder="Nome do jogador "+(i+1);inp.value=p.n;inp.autocomplete="off";inp.enterKeyHint="next";
+    inp.oninput=()=>{p.n=inp.value;bsave();updateBPMsg();};
+    inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const nx=$("#bplayer-"+(i+1));nx?nx.focus():inp.blur();}};
+    const rm=document.createElement("button");rm.className="rm";rm.setAttribute("aria-label","Remover "+(p.n||"jogador"));
+    rm.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    rm.onclick=()=>{BP.players.splice(i,1);bsave();renderBP();};
+    row.append(av,inp,rm);l.appendChild(row);
+  });
+  $("#btnBAdd").hidden=BP.players.length>=8;
+  updateBPMsg();
+  if(focusLast){const last=$("#bplayer-"+(BP.players.length-1));last&&last.focus();}
 }
-function openSR(){srReset();show("sr");}
-$("#srCard").onclick=()=>{
-  if(srBusy||$("#srCard").classList.contains("flipped"))return;
-  srBusy=true;const c=srDraw();srFill(c);
-  $("#srCard").classList.add("flipped");buzz(c.k==="s"?[30]:[60,40,60]);
-  setTimeout(()=>{srBusy=false;$("#srNext").hidden=false;$("#srNote").textContent="Siga a regra da carta e depois passe a vez.";},650);
+function updateBPMsg(){const n=BP.players.filter(p=>p.n.trim()).length;$("#bpMsg").textContent=n<2?"Faltam "+(2-n)+" para o mínimo de 2 jogadores":n+" jogadores prontos";}
+function openBP(){
+  if(!BP.players.length){BP.players.push({n:"",a:0});BP.players.push({n:"",a:1});}
+  renderBP();show("bplayers");
+}
+$("#btnBAdd").onclick=()=>{BP.players.push({n:"",a:bNextAv()});bsave();renderBP(true);};
+$("#btnBStart").onclick=async()=>{
+  BP.players=BP.players.filter(p=>p.n.trim());BP.players.forEach(p=>p.n=p.n.trim());bsave();
+  if(BP.players.length<2){renderBP();toast("Coloque pelo menos 2 jogadores");return;}
+  const sig=bSigOf();
+  if(sig!==bSig){
+    if(BH.some(h=>h.length)&&!(await ask("Recomeçar a partida?","Mudou a lista de jogadores. As cartas guardadas serão perdidas.","Recomeçar","Cancelar")))return;
+    BH=BP.players.map(()=>[]);bSel=-1;bSig=sig;
+  }
+  show("bank");
 };
-$("#srNext").onclick=()=>{
-  if(srBusy)return;srBusy=true;$("#srCard").classList.remove("flipped");$("#srNext").hidden=true;
-  setTimeout(srReset,450);
+$("#btnBEdit").onclick=openBP;
+
+/* mesa do Sorte ou Revés */
+function renderSR(){
+  const seats=$("#srSeats");seats.innerHTML="";const n=BP.players.length;
+  BP.players.forEach((p,i)=>{
+    const ang=Math.PI/2+i*2*Math.PI/n;
+    const b=document.createElement("button");b.className="seat"+(i===bSel?" on":"");
+    b.style.left=(50+39*Math.cos(ang))+"%";b.style.top=(50+42*Math.sin(ang))+"%";
+    b.setAttribute("aria-label",p.n+(BH[i].length?", "+BH[i].length+" carta(s) guardada(s)":""));
+    const nm=document.createElement("span");nm.className="nm";nm.textContent=p.n;
+    const bd=document.createElement("i");bd.className="bd"+(BH[i].length?"":" z");bd.textContent=BH[i].length;
+    b.append(avEl(p,i),nm,bd);
+    b.onclick=()=>{bSel=i;renderSR();};
+    bd.onclick=e=>{if(BH[i].length){e.stopPropagation();openHand(i);}};
+    seats.appendChild(b);
+  });
+  const name=bSel>=0?BP.players[bSel].n:"";
+  $("#srNote").textContent=bSel<0?"Toque no avatar de quem vai tirar a carta.":"Vez de "+name+". Toque na carta do centro.";
+  const hb=$("#srHandBtn");hb.hidden=bSel<0||!BH[bSel].length;
+  if(!hb.hidden)hb.textContent="Cartas de "+name+" ("+BH[bSel].length+")";
+}
+function openSR(){
+  if(BH.length!==BP.players.length){BH=BP.players.map(()=>[]);bSig=bSigOf();}
+  bSel=-1;renderSR();show("sr");
+}
+function srClose(){$("#srOverlay").hidden=true;bSel=-1;renderSR();}
+$("#srPile").onclick=()=>{
+  if(bSel<0){toast("Escolha primeiro quem vai tirar a carta");return;}
+  curCard=srDraw();srFill(curCard);
+  const card=$("#srCard");card.classList.remove("flipped");
+  const kp=$("#srKeep");kp.hidden=!curCard.keep;kp.textContent="Guardar com "+BP.players[bSel].n;
+  $("#srDone").hidden=!!curCard.keep;
+  $("#srOverlay").hidden=false;void card.offsetWidth;
+  setTimeout(()=>{card.classList.add("flipped");buzz(curCard.k==="s"?[30]:[60,40,60]);},250);
 };
+$("#srKeep").onclick=()=>{
+  BH[bSel].push(curCard);toast(BP.players[bSel].n+" guardou: "+curCard.t);srClose();
+};
+$("#srDone").onclick=srClose;
+$("#srHandBtn").onclick=()=>openHand(bSel);
+
+/* cartas guardadas: usar ou passar para outro jogador */
+function openHand(i){handOf=i;xferOpen=-1;renderHand();$("#srHand").hidden=false;}
+function closeHand(){$("#srHand").hidden=true;renderSR();}
+function renderHand(){
+  const h=BH[handOf];$("#handTitle").textContent="Cartas de "+BP.players[handOf].n;
+  const l=$("#handList");l.innerHTML="";
+  h.forEach((c,k)=>{
+    const d=document.createElement("div");d.className="hcard";
+    const b=document.createElement("b");b.textContent=c.t;
+    const sm=document.createElement("small");sm.textContent=c.x;
+    const bt=document.createElement("div");bt.className="hbtns";
+    const use=document.createElement("button");use.className="go";use.textContent="Usar";
+    use.onclick=()=>{h.splice(k,1);toast("Carta usada. Ela volta ao baralho.");if(!h.length)closeHand();else{xferOpen=-1;renderHand();}renderSR();};
+    const pass=document.createElement("button");pass.textContent="Passar para outro";
+    pass.onclick=()=>{xferOpen=xferOpen===k?-1:k;renderHand();};
+    bt.append(use,pass);d.append(b,sm,bt);
+    if(xferOpen===k){
+      const x=document.createElement("div");x.className="xfer";
+      BP.players.forEach((p,j)=>{if(j===handOf)return;
+        const t=document.createElement("button");t.append(avEl(p,j),document.createTextNode(p.n));
+        t.onclick=()=>{BH[j].push(h.splice(k,1)[0]);toast(BP.players[handOf].n+" passou a carta para "+p.n);xferOpen=-1;if(!h.length)closeHand();else renderHand();renderSR();};
+        x.appendChild(t);});
+      d.appendChild(x);
+    }
+    l.appendChild(d);
+  });
+}
+$("#handClose").onclick=closeHand;
 $("#srBack").onclick=()=>show("bank");
 $("#goSR").onclick=openSR;
-$("#goBank").onclick=()=>show("bank");
+$("#goBank").onclick=openBP;
 
 /* ---------- BOOT ---------- */
 openLaunch();
